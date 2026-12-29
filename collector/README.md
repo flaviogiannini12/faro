@@ -65,3 +65,50 @@ Lo schema privato `faro_collector` non è destinato alla lettura diretta dal fro
 ## Provenienza e licenza
 
 Fonte: [Arena Leaderboard Dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Importazione e riformattazione FARO; punteggi originali non modificati. La licenza del dataset è distinta dalla licenza dei singoli modelli. Nessuna affiliazione o approvazione implicita di Arena. Le esportazioni locali contengono l'URL esatto del file e la licenza per ogni record.
+
+## Seconda fonte — Artificial Analysis (adattatore non attivo)
+
+Il modulo `artificial_analysis.py` implementa l'API ufficiale gratuita documentata.
+Non fa scraping e **non è abilitato per FARO**: i [termini della piattaforma dati](https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf)
+richiedono consenso scritto preventivo per prodotti di benchmarking, comparazione
+e selezione di modelli destinati a terzi. Il consenso deve coprire lo specifico
+uso di FARO, inclusi incrocio e pubblicazione degli eventuali risultati.
+La disponibilità di una chiave API non equivale a tale consenso.
+
+| Benchmark | Endpoint (base: `https://artificialanalysis.ai/api/v2/media/`) |
+| --- | --- |
+| Testo → immagine | `text-to-image/models/free` |
+| Modifica immagine | `image-editing/models/free` |
+| Testo → video senza audio | `text-to-video/models/free` |
+| Immagine → video senza audio | `image-to-video/models/free` |
+| Testo → video con audio | `text-to-video-audio/models/free` |
+| Immagine → video con audio | `image-to-video-audio/models/free` |
+
+Campi documentati: identità e nome del modello e del produttore, slug, Elo,
+intervallo/confidenza `ci_95` (anche nullo), tier. Non si presume che prezzo,
+voti o data di rilascio siano disponibili in questi endpoint. I punteggi non
+vengono confrontati direttamente con Arena: le scale sono indipendenti.
+
+**Dopo avere ottenuto un'autorizzazione scritta adeguata**, conservare il documento
+privatamente (mai in GitHub), configurare `AA_API_KEY` come variabile d'ambiente
+segreta e avviare dalla directory collector:
+
+```bash
+python artificial_analysis.py --permission-file /percorso/privato/autorizzazione.pdf --confirm-authorized-scope
+```
+
+La conferma è responsabilità dell'operatore; l'hash del documento è solo un
+riferimento di audit, non una verifica automatica dell'autorizzazione. L'import
+si interrompe se manca la conferma, il documento o la chiave. Il database
+`data/private/aa.sqlite` è distinto da Arena e ignorato da Git. Nessun dato
+Artificial Analysis viene reso pubblico, fuso con Arena o esportato da questo
+modulo; eventuali usi ulteriori richiedono un'autorizzazione di ambito adeguato.
+Non è configurata alcuna esecuzione periodica. Gli snapshot sono atomici,
+deduplicati per contenuto e versionati; la vista `aa_latest` conserva la provenienza,
+la data di acquisizione e la distinzione audio/silent.
+
+Test locali, senza rete e con dati interamente sintetici:
+
+```bash
+python -m unittest discover -s tests -v
+```
