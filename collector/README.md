@@ -112,3 +112,55 @@ Test locali, senza rete e con dati interamente sintetici:
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+## Catalogo centrale dei modelli (v1)
+
+Il catalogo si trova nello stesso database del collector Arena. Non sostituisce
+e non modifica i benchmark originali: assegna un ID FARO stabile a ogni
+modello/variante osservato e conserva la relazione con ciascuna identità
+originale del fornitore di dati. Una variante può avere più capacità (es.
+text-to-image e image-edit), senza essere duplicata per ogni benchmark.
+
+- `catalog_providers`: produttori (alias noti, non matching approssimativo).
+- `catalog_models`: identità canoniche a livello di variante, con UUID stabile.
+  Le varianti con qualità, risoluzione, versione, modalità o precisione
+  differente restano distinte; le famiglie commerciali non sono ancora deduplicate.
+- `catalog_sources`: registro delle fonti e attribuzioni, non prova dell'accesso.
+- `catalog_source_models`: ID sorgente, etichetta originale, ID FARO e stato:
+  `anchor` (identità Arena con osservazione overall), `confirmed` (collegamento
+  verificato con evidenza), `unresolved` (mai usato come collegamento certo).
+- `catalog_candidates`: proposte di corrispondenza, non risultati validati.
+- `catalog_arena_observations`: scores Arena attivi con ID FARO se disponibile.
+- `catalog_arena_current_models` e `catalog_arena_capabilities`: universo
+  attualmente coperto dai benchmark overall e categorie realmente osservate.
+
+Il collector aggiorna il catalogo automaticamente nella stessa transazione
+degli snapshot. Per inizializzare un database Arena già esistente e generare
+gli export locali con attribuzione:
+
+```bash
+python catalog.py
+python -m unittest discover -s tests -v
+```
+
+Gli export sono in `data/catalog/` (escluso da Git). Il file degli ID sorgente
+include anche i record non risolti. La vista delle osservazioni conserva tali
+righe con `model_id=NULL`; non sono perse né considerate zero. Gli export
+Arena non includono identità di altre fonti.
+
+### Aggiungere una fonte e collegare modelli
+
+I connettori futuri registrano una fonte con URL di attribuzione (verificando
+licenza/permesse finalità), poi usano `register_source_model` con ID originale,
+produttore e nome; `refresh_candidates` propone collegamenti per etichette
+equivalenti. Da soli i nomi non dimostrano l'equivalenza di checkpoint, modalità,
+qualità o impostazioni. `confirm_mapping` richiede evidenza della corrispondenza
+e non sovrascrive un collegamento preesistente. Se la fonte contiene una variante
+effettivamente nuova, `register_new_variant` richiede evidenza e crea il nuovo ID
+stabile. Queste operazioni devono essere eseguite dal collector dopo verifica
+dell'identità, non tramite inserimento manuale dei benchmark da parte dell'utente.
+
+Artificial Analysis rimane separato e non abilitato; Design Arena è registrato
+come fonte prevista, senza chiave né osservazioni reali. Nessun incrocio di
+rating, costo o utilizzo è ancora eseguito. I punteggi per task, aggiornamento,
+categorie e fonti rimangono distinti. PostgreSQL non è stato testato dal vivo.

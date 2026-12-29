@@ -21,6 +21,8 @@ import uuid
 
 import pyarrow.parquet as pq
 
+import catalog
+
 DATASET = "lmarena-ai/leaderboard-dataset"
 DATASET_URL = "https://huggingface.co/datasets/" + DATASET
 API_URL = "https://huggingface.co/api/datasets/" + DATASET
@@ -187,6 +189,7 @@ class Database:
         for statement in SCHEMA.split(";"):
             if statement.strip():
                 self.execute(statement)
+        catalog.initialize(self)
         self.conn.commit()
 
     def execute(self, sql, args=()):
@@ -235,6 +238,7 @@ def sync(db: Database, snapshots, revision, run_id):
                     ON CONFLICT(source,task) DO UPDATE SET snapshot_id=excluded.snapshot_id,
                     updated_at=excluded.updated_at WHERE active_snapshots.snapshot_id<>excluded.snapshot_id""",
                    ("arena", s.task, s.id, utcnow()))
+    catalog.sync_arena(db)
     db.execute("UPDATE ingestion_runs SET status=?,revision=?,finished_at=? WHERE run_id=?",
                ("success", revision, utcnow(), run_id))
     db.commit()
