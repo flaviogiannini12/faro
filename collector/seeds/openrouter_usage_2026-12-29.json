@@ -1,0 +1,42 @@
+{
+  "source": "OpenRouter",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "observed_date": "2026-12-29",
+  "window_end": "2026-12-28",
+  "window_days": 7,
+  "metric": "requests",
+  "coverage": "Top ten visible rows per media leaderboard; reported counts rounded",
+  "categories": {
+    "image": {
+      "url": "https://openrouter.ai/rankings/image",
+      "rows": [
+        ["google","Nano Banana 2 (Gemini 3.1 Flash Image)","3.04M"],
+        ["openai","GPT Image 2.5 Flare","2.91M"],
+        ["google","Nano Banana 3","2.18M"],
+        ["meta","Muse Image 2","1.27M"],
+        ["openai","GPT Image 2.5 Sunburst","907K"],
+        ["recraft","Recraft V4.1 Flash V2","761K"],
+        ["openai","GPT Image 2.6 Sunburst","726K"],
+        ["meta","Muse Image","559K"],
+        ["google","Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)","468K"],
+        ["google","Nano Banana 2.1","456K"]
+      ]
+    },
+    "video": {
+      "url": "https://openrouter.ai/rankings/video",
+      "rows": [
+        ["meta","Muse Video 2","93K"],
+        ["alibaba","Wan 3.0","86K"],
+        ["google","Veo 3.1 Lite","84K"],
+        ["heygen","HeyGen Video","56K"],
+        ["alibaba","HappyWan","54K"],
+        ["x-ai","Grok Imagine Video 1.5 Lite","52K"],
+        ["tbc","mischief 2","30K"],
+        ["google","Veo 3.1 Fast","24K"],
+        ["bytedance","Seedance 2.5","18K"],
+        ["bytedance","Seedance 2.6 Flash","17K"]
+      ]
+    }
+  }
+}

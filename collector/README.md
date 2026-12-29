@@ -161,7 +161,7 @@ stabile. Queste operazioni devono essere eseguite dal collector dopo verifica
 dell'identità, non tramite inserimento manuale dei benchmark da parte dell'utente.
 
 Artificial Analysis rimane separato e non abilitato; Design Arena è registrato
-come fonte prevista, senza chiave né osservazioni reali. Nessun incrocio di
+come fonte prevista, senza chiave né osservazioni reali. Nessun ranking combinato di
 rating, costo o utilizzo è ancora eseguito. I punteggi per task, aggiornamento,
 categorie e fonti rimangono distinti. PostgreSQL non è stato testato dal vivo.
 
@@ -186,7 +186,7 @@ del modello. Google Gemini e Flow condividono un unico gruppo di fatturazione.
   restituisce l'ultima rilevazione parziale del gruppo; non mescola le
   righe di snapshot diversi. Non rappresenta prezzi garantiti a checkout.
 - `commercial_api_pricing_sources`: registro delle fonti di costo API;
-  nessun prezzo per chiamata ancora importato. I costi API restano separati
+  i costi API sono ora importati dal modulo advanced.py, separati
   dagli abbonamenti.
 
 ```bash
@@ -210,3 +210,98 @@ ogni fonte. Non sono state effettuate richieste automatizzate ai listini
 tramite il collector, né acquisti o chiamate generative. Le esportazioni sono
 locali in `data/applications/`; nessuna classifica commerciale è ancora
 calcolata. Compatibilità PostgreSQL predisposta, non collaudata su server.
+
+## Prezzi Advanced, utilizzo e acquisizione periodica (29 dicembre 2026)
+
+### 1. Listini API Advanced
+
+`advanced.py` legge soltanto API GET pubbliche, documentate e con
+autenticazione facoltativa; non effettua mai POST di generazione né acquisti.
+
+- [Catalogo immagini OpenRouter](https://openrouter.ai/api/v1/images/models) e
+  relativo endpoint `/api/v1/images/models/{author}/{slug}/endpoints`:
+  rate per provider, unità, varianti, sfumature di fatturazione.
+- [Catalogo video OpenRouter](https://openrouter.ai/api/v1/videos/models):
+  tutti gli SKU restituiti dall'endpoint rappresentativo, non una promessa
+  del costo effettivo di ogni provider.
+- [Documentazione cataloghi](https://openrouter.ai/docs/api_reference/models)
+  e [fatturazione video](https://www.openrouter.ai/docs/api_reference/videos).
+- [Listino Runway](https://docs.dev.runwayml.com/guides/pricing/): rilevazione
+  distinta del 29 dicembre, sia immagini sia video, con conversione
+  dichiarata di un credito API = USD 0,01. Questa rilevazione non è un
+  listino automatico e non include IVA o eventuali altre imposte.
+
+Prezzi per immagine, token, secondo, riferimento, risoluzione e minimo
+rimangono componenti distinti. Si conserva l'unità originale, anche quando
+non è ancora normalizzata, e si convertono soltanto i centesimi o i crediti
+in USD con Decimal. Per un video l'importo finale può dipendere da minimo
+di durata, input, audio, risoluzione e provider. Mai mediare prezzi di
+fornitori diversi. La funzione `estimate_runway` restituisce una stima
+condizionale per le semplici tariffe di output già documentate, ad es.
+`estimate_runway(db, "gen4.5", "video", None, 5)`. Nessun costo per
+chiamata inventato per le tariffe a token o le combinazioni non risolte.
+
+`api_price_snapshots`, `api_price_models`, `api_price_components` e
+`api_price_active` separano storico e listino corrente. La vista
+`api_price_current` mostra provenienza e link al catalogo FARO; i modelli
+senza tariffe non sono pari a zero. Il catalogo dati non viene pubblicato
+integralmente su GitHub: l'export è in `data/advanced/api_prices.csv`.
+
+### 2. Utilizzo
+
+[Image Model Rankings](https://openrouter.ai/rankings/image) &
+[Video Model Rankings](https://openrouter.ai/rankings/video).
+Fonte: OpenRouter, dati fino al 28 dicembre 2026, rilevati 29 dicembre
+2026, licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Il seed contiene le prime 10 righe visibili per categoria; il valore
+originale (per esempio 3.04M) e la sua conversione **approssimata** sono
+conservati con finestra, metrica, rango e URL. Il totale di richieste
+settimanali non è un conteggio di utenti, una quota di mercato mondiale
+o una valutazione della qualità. Modelli fuori classifica: dati mancanti,
+mai zero. Non sommare immagini a video o voti Arena a richieste.
+
+Il [Data API](https://www.openrouter.ai/docs/cookbook/administration/data-api)
+documenta `rankings-daily` per token, non richieste media. Non è stato
+verificato un canale documentato per automatizzare la metrica media.
+Replicate è una seconda fonte candidata:
+[Get a model](https://replicate.com/docs/reference/http#get-a-model)
+ritorna `run_count` cumulativo, richiede token e verifica dei diritti.
+Non viene usato come secondo dato settimanale o media comparabile.
+`usage_source_registry` registra queste limitazioni.
+
+`python usage.py` importa il seed e produce `data/usage/openrouter_usage.csv`.
+`usage_current` e `api_price_current` usano le identità del catalogo:
+etichette corrispondenti generano candidati di mapping; non confermano
+l'equivalenza del checkpoint o delle impostazioni. Nessun punteggio
+combinato fino alla verifica dei mapping.
+
+### 3. Scheduler locale
+
+```bash
+python refresh.py --dry-run
+python refresh.py --once
+python refresh.py --status
+python refresh.py --watch
+```
+
+- `--once`: verifica qualità Arena e listini OpenRouter da fonti ufficiali,
+  memorizza ogni esito in `refresh_jobs`, continua con la fonte successiva
+  se una fallisce. Non altera gli snapshot attivi in caso di errori.
+- `--watch`: ripete una volta ogni 24 ore **finché il processo resta acceso**.
+  Nessun servizio cloud o processo permanente viene installato automaticamente.
+  In Windows si può impostare l'Utilità di pianificazione con Python
+  nella cartella collector, argomento `refresh.py --once`, trigger giornaliero.
+  In Linux/macOS si può usare cron con directory e Python assoluti.
+- `--only arena` / `--only openrouter_price`: collaudo singolo.
+- `--status`: ultimo esito, ultimo successo e stato stale dopo 36 ore.
+  I dati non automatici restano visualizzabili con la loro vera data.
+- Il lock per file impedisce due refresh contemporanei sulla stessa
+  SQLite; in caso di crash verificare che nessun processo sia in corso
+  prima di eliminare un eventuale lock residuo.
+- Artificial Analysis, Design Arena, uso OpenRouter e Replicate, piani
+  mensili e listino Runway diretto rimangono esplicitamente bloccati per
+  acquisizione automatica fino a verifica di accesso/permessi/canale.
+  Nessuno scraping o dato sintetico. La persistenza cloud non è ancora
+  implementata; lo scheduler è collaudato con SQLite locale.
+
+Test: `python -m unittest discover -s tests -v`.
