@@ -39,3 +39,15 @@
 @media(max-width:350px){.device-stage{height:330px}.phone{scale:.61}}
 @media(prefers-reduced-motion:reduce){.phone-media{transition:none}}
 .device-stage{grid-template-rows:minmax(0,1fr)}
+
+/* The mobile notice is never displayed on the desktop layout. */
+.mobile-responsive-notice{display:none}
+@media(max-width:760px){
+  .mobile-responsive-notice:not([hidden]){display:flex;position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));align-items:center;gap:12px;max-width:480px;margin:auto;padding:17px 13px 17px 15px;border:1px solid #ffffffdf;border-radius:22px;background:#ffffffed;backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);box-shadow:0 12px 45px #12161f30;animation:mobile-notice-in .42s cubic-bezier(.16,1,.3,1) both}
+  .mobile-notice-icon{display:grid;place-items:center;flex:none;width:39px;height:39px;font-size:26px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;border-radius:13px;background:#eef1f8}
+  .mobile-notice-copy{flex:1;min-width:0}
+  .mobile-notice-copy strong{display:block;color:#1d1d1f;font-size:14px;letter-spacing:-.025em;font-weight:600;line-height:1.3}
+  .mobile-notice-copy p{font-size:12px;line-height:1.4;color:#53565e;margin-top:5px}
+  .mobile-notice-dismiss{width:28px;height:28px;display:grid;place-items:center;flex:none;align-self:flex-start;border:0;border-radius:50%;background:#eef1f8;color:#53565e;font-size:20px;line-height:1;margin:0;padding:0}
+}
+@keyframes mobile-notice-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
