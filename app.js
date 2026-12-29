@@ -39,3 +39,14 @@ function selectStep(index, focus=false){
   if(!reduce){body.style.animation='none';void body.offsetWidth;body.style.animation='';}
 }
 tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>selectStep(i));tab.addEventListener('keydown',e=>{let next=i;if(e.key==='ArrowDown'||e.key==='ArrowRight')next=(i+1)%tabs.length;else if(e.key==='ArrowUp'||e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();selectStep(next,true);});});
+
+// The brief currently ends in an explanatory notice, not AI recommendations.
+const homeUrl = new URL(location.href);
+if(homeUrl.searchParams.get('brief')==='development'){
+  const notice=document.createElement('div');notice.className='brief-notice';notice.setAttribute('role','status');
+  notice.innerHTML='<span class="notice-symbol" aria-hidden="true">🚧</span><div><strong>Ancora in fase di sviluppo</strong><p>Il brief è completato. I risultati delle AI saranno disponibili prossimamente.</p></div><button type="button" aria-label="Chiudi avviso">×</button>';
+  document.body.append(notice);
+  const close=()=>notice.remove();
+  notice.querySelector('button').addEventListener('click',close);
+  homeUrl.searchParams.delete('brief');history.replaceState(null,'',homeUrl.pathname+homeUrl.search+homeUrl.hash);
+}
