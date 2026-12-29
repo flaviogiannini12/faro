@@ -113,7 +113,7 @@ function answer(q,value){
   clean();editing=null;render(true);
 }
 function row(q,opt){
-  const card=h('article','question-card answered'), icon=h('span','answer-icon',opt.icon), t=h('div','answer-text'), edit=h('button','edit-answer','Modifica');
+  const card=h('article','question-card answered'), icon=window.faroAppleEmoji(h('span','answer-icon'),opt.icon), t=h('div','answer-text'), edit=h('button','edit-answer','Modifica');
   icon.setAttribute('aria-hidden','true');t.append(h('small','',q.summary),h('strong','',opt.label));edit.type='button';edit.setAttribute('aria-label','Modifica '+q.summary.toLowerCase());edit.addEventListener('click',()=>{editing=q.id;render(true);});card.append(icon,t,edit);return card;
 }
 function question(q,index,total){
@@ -123,7 +123,7 @@ function question(q,index,total){
   const opts=h('div','choice-list'+(q.id==='level'?' levels-list':''));
   opts.setAttribute('role','group');opts.setAttribute('aria-label',q.title);
   for(const o of q.options){
-    const button=h('button','choice'), icon=h('span','choice-icon',o.icon), t=h('span','choice-text'), ind=h('span','choice-indicator');
+    const button=h('button','choice'), icon=window.faroAppleEmoji(h('span','choice-icon'),o.icon), t=h('span','choice-text'), ind=h('span','choice-indicator');
     button.type='button';button.setAttribute('aria-pressed',String(state[q.id]===o.value));icon.setAttribute('aria-hidden','true');ind.setAttribute('aria-hidden','true');
     t.append(h('strong','',o.label));if(o.desc)t.append(h('small','',o.desc));button.append(icon,t,ind);button.addEventListener('click',()=>answer(q,o.value));opts.append(button);
   }
@@ -132,7 +132,7 @@ function question(q,index,total){
   return card;
 }
 function summary(){
-  const card=h('section','brief-summary'), icon=h('span','summary-icon','✅'), heading=h('h2','summary-heading','Il tuo brief è pronto!'), p=h('p','','Puoi rivedere le tue risposte prima di scoprire le AI più adatte.'), btn=h('button','action');
+  const card=h('section','brief-summary'), icon=window.faroAppleEmoji(h('span','summary-icon'),'✅'), heading=h('h2','summary-heading','Il tuo brief è pronto!'), p=h('p','','Puoi rivedere le tue risposte prima di scoprire le AI più adatte.'), btn=h('button','action');
   heading.tabIndex=-1;icon.setAttribute('aria-hidden','true');btn.type='button';btn.append(h('span','action-label','Scopri le AI migliori'));
   btn.addEventListener('click',()=>{location.href='../?brief=development';});
   if(!reduce&&matchMedia('(hover: hover) and (pointer: fine)').matches)btn.addEventListener('pointermove',e=>{const r=btn.getBoundingClientRect();btn.style.setProperty('--action-x',(e.clientX-r.left)+'px');btn.style.setProperty('--action-y',(e.clientY-r.top)+'px');});

@@ -46,6 +46,7 @@ if(homeUrl.searchParams.get('brief')==='development'){
   const notice=document.createElement('div');notice.className='brief-notice';notice.setAttribute('role','status');
   notice.innerHTML='<span class="notice-symbol" aria-hidden="true">🚧</span><div><strong>Ancora in fase di sviluppo</strong><p>Il brief è completato. I risultati delle AI saranno disponibili prossimamente.</p></div><button type="button" aria-label="Chiudi avviso">×</button>';
   document.body.append(notice);
+  window.faroAppleEmoji(notice.querySelector('.notice-symbol'),'🚧');
   const close=()=>notice.remove();
   notice.querySelector('button').addEventListener('click',close);
   homeUrl.searchParams.delete('brief');history.replaceState(null,'',homeUrl.pathname+homeUrl.search+homeUrl.hash);
