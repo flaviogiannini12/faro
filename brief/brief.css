@@ -58,3 +58,6 @@
   .slider-panel{margin-top:18px;padding:22px 16px 18px;border-radius:19px}.range-display{min-height:48px;gap:5px}.range-value{font-size:46px}.range-unit{font-size:13px}.range-detail{margin:5px 0 21px;font-size:12px}.range-ticks>span{font-size:10px}.range-switch{font-size:12px;margin-top:15px}.range-continue{width:100%;min-height:47px;font-size:14px;margin-top:20px}
 }
 @media(prefers-reduced-motion:reduce){.media-choice,.media-preview video,.switch-visual,.switch-visual::before{transition:none}}
+
+/* The clip is cropped to the card rather than letterboxed. */
+.media-preview video{display:block;object-fit:cover;object-position:50% 50%;transform:scale(1.025)}

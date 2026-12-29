@@ -107,9 +107,8 @@ function row(q,opt){
 // The brief changes its controls to match the type of information requested.
 const mediaAssets={
   photo:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Mountain_lake_%28Unsplash%29.jpg/960px-Mountain_lake_%28Unsplash%29.jpg',
-  poster:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Overhead_view_of_waves_on_the_shore.webm/960px-Overhead_view_of_waves_on_the_shore.webm.jpg',
-  clip:'https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c7/Overhead_view_of_waves_on_the_shore.webm/Overhead_view_of_waves_on_the_shore.webm.360p.vp9.webm',
-  original:'https://upload.wikimedia.org/wikipedia/commons/c/c7/Overhead_view_of_waves_on_the_shore.webm'
+  poster:'https://cdn.sanity.io/images/2gpum2i6/production/f030452346578c40318af32c8f3ecb91ee3adffc-1800x1192.webp',
+  clip:'https://cdn.openai.com/sora/videos/wooly-mammoth.mp4'
 };
 function mediaChoices(q){
   const grid=h('div','media-choice-grid');grid.setAttribute('role','group');grid.setAttribute('aria-label',q.title);
@@ -121,7 +120,7 @@ function mediaChoices(q){
       const video=document.createElement('video');video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=true;video.preload=reduce?'none':'auto';video.autoplay=!reduce;video.poster=mediaAssets.poster;
       video.setAttribute('aria-hidden','true');
       function source(src,type){const item=document.createElement('source');item.src=src;item.type=type;return item;}
-      video.append(source(mediaAssets.clip,'video/webm'),source(mediaAssets.original,'video/webm'));
+      video.append(source(mediaAssets.clip,'video/mp4'));
       video.addEventListener('loadeddata',()=>{video.classList.add('loaded');if(!reduce)video.play().catch(()=>{});});
       video.addEventListener('timeupdate',()=>{if(video.currentTime>=8)video.currentTime=0;});
       preview.append(video);const play=h('span','media-play');play.innerHTML='<span aria-hidden="true">▶</span>';preview.append(play);
@@ -131,8 +130,7 @@ function mediaChoices(q){
   }
   const wrap=h('div','media-choice-wrap');wrap.append(grid);
   const credit=h('p','media-credit');credit.append(document.createTextNode('Foto: Aleksandra Boguslawska · Video: '));
-  const source=h('a','','MGA Photography');source.href='https://commons.wikimedia.org/wiki/File:Overhead_view_of_waves_on_the_shore.webm';source.target='_blank';source.rel='noopener noreferrer';
-  const license=h('a','','CC BY 3.0');license.href='https://creativecommons.org/licenses/by/3.0/';license.target='_blank';license.rel='noopener noreferrer';credit.append(source,document.createTextNode(' · '),license);wrap.append(credit);return wrap;
+  const source=h('a','','Sora · OpenAI');source.href='https://openai.com/index/video-generation-models-as-world-simulators/';source.target='_blank';source.rel='noopener noreferrer';credit.append(source);wrap.append(credit);return wrap;
 }
 function sliderChoices(q){
   const isBudget=q.id==='monthly_budget'||q.id==='api_budget', monthlyBudget=q.id==='monthly_budget';
