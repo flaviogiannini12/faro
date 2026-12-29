@@ -16,3 +16,26 @@
 
 /* Consistent Apple glyph render size; the native icon remains if the image is unavailable. */
 .apple-emoji{display:block;width:1em;height:1em;object-fit:contain;flex:none}
+
+/* FARO beacon mark: a lens and its single beam, not three diagonal bars. */
+.brand-symbol{display:block;width:31px;height:31px;object-fit:contain;transform:none;margin-right:6px;flex-shrink:0}
+.footer .brand-symbol{width:26px;height:26px;transform:none;margin-right:5px}
+.closing-mark{display:block;width:43px;height:43px;object-fit:contain;transform:none;margin:0 auto 20px}
+/* iPhone 18 Pro: housing 71.9 × 150.0 mm, active display 66.57 × 144.73 mm.
+   The modeled screen uses the corresponding approximately 2.17:1 aspect ratio. */
+@media(min-width:761px){.hero{min-height:564px;padding-top:24px;padding-bottom:24px}.device-stage{height:526px}}
+.phone{width:245px;height:auto;aspect-ratio:71.9 / 150; padding:4px;border-radius:33px;transform:rotate(5deg);background:linear-gradient(125deg,#d9dce2 0%,#a7acb3 8%,#f0f1f3 19%,#b4b8bf 42%,#e0e3e7 77%,#92979f 100%);box-shadow:14px 28px 42px #151c3430,2px 3px 4px #151c343d,inset 0 0 0 1px #fff9}
+.phone-screen{width:100%;height:100%;padding:0;border:4.7px solid #111216;border-radius:29px;background:#172335;position:relative;isolation:isolate;overflow:hidden}
+.phone-gallery{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 60% 30%,#43576f,#0e1728);z-index:0}
+.phone-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity .42s ease;display:block}
+.phone-still{z-index:1}.phone-video{z-index:2}.phone-media.is-ready{opacity:1}
+.phone-island{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:59px;height:16px;border-radius:999px;background:#050609;box-shadow:0 0 0 .4px #0008;z-index:5}
+.phone-island::after{right:7px;top:5px;width:6px;height:6px;background:radial-gradient(circle at 38% 38%,#52637f,#151a22 32%,#0d1016 65%)}
+.phone::before{left:-1.6px;top:84px;width:2.6px;height:39px;background:#9299a1}
+.phone::after{right:-1.6px;top:116px;width:2.6px;height:57px;background:#a2aab2}
+.home-indicator{position:absolute;width:74px;height:3px;bottom:5px;left:50%;transform:translateX(-50%);z-index:5;background:#ffffffd9;box-shadow:0 1px 3px #02061760;border-radius:99px}
+@media(min-width:761px) and (max-width:1050px){.phone{width:221px;border-radius:30px}.phone-screen{border-radius:26px}.device-stage{height:480px}.hero{min-height:520px}}
+@media(max-width:760px){.brand-symbol{width:28px;height:28px;transform:none;margin-right:4px}.footer .brand-symbol{width:24px;height:24px;transform:none;margin-right:3px}.closing-mark{width:37px;height:37px;margin-bottom:15px}.device-stage{height:365px;margin-top:16px}.phone{width:245px;scale:.67;transform-origin:center;border-radius:33px}}
+@media(max-width:350px){.device-stage{height:330px}.phone{scale:.61}}
+@media(prefers-reduced-motion:reduce){.phone-media{transition:none}}
+.device-stage{grid-template-rows:minmax(0,1fr)}

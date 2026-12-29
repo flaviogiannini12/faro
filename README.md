@@ -8,3 +8,10 @@ Il percorso /brief/ è un questionario progressivo con risposte predefinite e pe
 Le emoji Apple del prototipo accademico non commerciale sono richiamate dal CDN di emoji-datasource-apple (v16.0.0), con fallback alle emoji native. Artwork © Apple Inc.; non licenziato per uso commerciale. Fonte: https://github.com/iamcal/emoji-data#image-sources
 
 Il brief usa slider per budget, generazioni mensili e durata della clip, con conferma esplicita per evitare avanzamenti involontari. Media illustrativi: foto "Mountain lake" di Aleksandra Boguslawska, CC0 (https://commons.wikimedia.org/wiki/File:Mountain_lake_(Unsplash).jpg); video "Overhead view of waves on the shore" di MGA Photography, CC BY 3.0 (https://commons.wikimedia.org/wiki/File:Overhead_view_of_waves_on_the_shore.webm), riprodotto senza audio con anteprima in loop dei primi 8 secondi.
+
+## Media nella landing
+La vetrina nel telefono ruota 20 demo di immagini e video generati con AI (10+10), in ordine mescolato memorizzato localmente senza ripetizioni fino a esaurimento del ciclo. I video sono riprodotti in silenzio; con movimento ridotto vengono selezionate solo immagini. I file sono richiamati dai CDN dei fornitori, non ripubblicati da FARO, e mantengono le risoluzioni originali disponibili (non tutti in 4K).
+
+- Foto: esempi FLUX 3 Image e FLUX.2 di Black Forest Labs: https://docs.us.bfl.ai/flux_3/flux3_image_generate e https://docs.us.bfl.ai/flux_2/flux2_text_to_image.
+- Clip: demo originali Sora 2024 di OpenAI, pubblicate originariamente su https://openai.com/sora/ e richiamate dal CDN ufficiale https://cdn.openai.com/sora/videos/. Riferimento: https://openai.com/index/video-generation-models-as-world-simulators/.
+- Modello grafico del telefono: proporzioni basate sulle specifiche iPhone 18 Pro, Apple (71,9 × 150 mm; display 1206 × 2622), https://www.apple.com/iphone-18-pro/specs/.
