@@ -1,0 +1,1305 @@
+{
+  "as_of": "2026-12-29",
+  "market": "USD public list price; Italy checkout/tax not verified",
+  "method": "Official public source review; no scheduled fetch; partial coverage",
+  "apps": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "billing_group": "chatgpt",
+      "website": "https://chatgpt.com/",
+      "pricing_url": "https://chatgpt.com/it-IT/pricing/",
+      "evidence_url": "https://openai.com/index/introducing-images-2-6/",
+      "kind": "direct",
+      "tasks": [
+        "text_to_image",
+        "image_edit"
+      ],
+      "status": "listed",
+      "note": ""
+    },
+    {
+      "id": "gemini",
+      "name": "Google Gemini",
+      "billing_group": "google-ai",
+      "website": "https://gemini.google.com/",
+      "pricing_url": "https://one.google.com/about/google-ai-plans/",
+      "evidence_url": "https://one.google.com/about/google-ai-plans/",
+      "kind": "direct",
+      "tasks": [
+        "text_to_image",
+        "image_edit",
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": "Shared Google AI subscription with Flow."
+    },
+    {
+      "id": "flow",
+      "name": "Google Flow",
+      "billing_group": "google-ai",
+      "website": "https://labs.google/fx/tools/flow",
+      "pricing_url": "https://one.google.com/about/google-ai-plans/",
+      "evidence_url": "https://one.google.com/about/google-ai-plans/",
+      "kind": "direct",
+      "tasks": [
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": "Shared Google AI subscription with Gemini; no duplicate billing."
+    },
+    {
+      "id": "runway",
+      "name": "Runway",
+      "billing_group": "runway",
+      "website": "https://runwayml.com/",
+      "pricing_url": "https://app.runwayml.com/pricing?plan=starter-monthly",
+      "evidence_url": "https://app.runwayml.com/pricing?plan=starter-monthly",
+      "kind": "multi_model",
+      "tasks": [
+        "text_to_image",
+        "image_edit",
+        "text_to_video",
+        "image_to_video",
+        "video_edit"
+      ],
+      "status": "listed",
+      "note": ""
+    },
+    {
+      "id": "ideogram",
+      "name": "Ideogram",
+      "billing_group": "ideogram",
+      "website": "https://ideogram.ai/",
+      "pricing_url": "https://ideogram.ai/pricing/subscription/",
+      "evidence_url": "https://ideogram.ai/pricing/subscription/",
+      "kind": "multi_model",
+      "tasks": [
+        "text_to_image",
+        "image_edit",
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": ""
+    },
+    {
+      "id": "krea",
+      "name": "Krea",
+      "billing_group": "krea",
+      "website": "https://www.krea.ai/",
+      "pricing_url": "https://www.krea.ai/pricing?period=monthly",
+      "evidence_url": "https://www.krea.ai/models/krea-3",
+      "kind": "multi_model",
+      "tasks": [
+        "text_to_image",
+        "image_edit",
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": ""
+    },
+    {
+      "id": "leonardo",
+      "name": "Leonardo.Ai",
+      "billing_group": "leonardo",
+      "website": "https://leonardo.ai/",
+      "pricing_url": "https://leonardo.ai/pricing?plan=team",
+      "evidence_url": "https://leonardo.ai/lucid-origin",
+      "kind": "multi_model",
+      "tasks": [
+        "text_to_image",
+        "image_edit",
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": ""
+    },
+    {
+      "id": "midjourney",
+      "name": "Midjourney",
+      "billing_group": "midjourney",
+      "website": "https://www.midjourney.com/",
+      "pricing_url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+      "evidence_url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+      "kind": "direct",
+      "tasks": [
+        "text_to_image",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": "No Arena identity currently available; no quality score."
+    },
+    {
+      "id": "openart",
+      "name": "OpenArt",
+      "billing_group": "openart",
+      "website": "https://openart.ai/",
+      "pricing_url": "https://openart.ai/suite/pricing?interval=month",
+      "evidence_url": "https://openart.ai/suite/pricing?interval=month",
+      "kind": "multi_model",
+      "tasks": [
+        "text_to_image",
+        "image_edit",
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": ""
+    },
+    {
+      "id": "magnific",
+      "name": "Magnific (ex Freepik)",
+      "billing_group": "magnific",
+      "website": "https://www.magnific.com/",
+      "pricing_url": "https://www.magnific.com/pricing?opt=monthly",
+      "evidence_url": "https://www.magnific.com/pricing?opt=monthly",
+      "kind": "multi_model",
+      "tasks": [
+        "text_to_image",
+        "image_edit",
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": ""
+    },
+    {
+      "id": "recraft",
+      "name": "Recraft",
+      "billing_group": "recraft",
+      "website": "https://www.recraft.ai/",
+      "pricing_url": "https://www.recraft.ai/pricing?tab=plans",
+      "evidence_url": "https://www.recraft.ai/ai-models/recraft",
+      "kind": "multi_model",
+      "tasks": [
+        "text_to_image",
+        "image_edit",
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": ""
+    },
+    {
+      "id": "firefly",
+      "name": "Adobe Firefly",
+      "billing_group": "firefly",
+      "website": "https://firefly.adobe.com/",
+      "pricing_url": "https://www.adobe.com/products/firefly/plans.html",
+      "evidence_url": "https://www.adobe.com/products/firefly/partner-models.html",
+      "kind": "multi_model",
+      "tasks": [
+        "text_to_image",
+        "image_edit",
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": ""
+    },
+    {
+      "id": "higgsfield",
+      "name": "Higgsfield",
+      "billing_group": "higgsfield",
+      "website": "https://higgsfield.ai/",
+      "pricing_url": "https://higgsfield.ai/pricing",
+      "evidence_url": "https://higgsfield.ai/pricing",
+      "kind": "multi_model",
+      "tasks": [
+        "text_to_image",
+        "image_edit",
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": ""
+    },
+    {
+      "id": "luma",
+      "name": "Luma / Dream Machine",
+      "billing_group": "luma",
+      "website": "https://lumalabs.ai/",
+      "pricing_url": "https://lumalabs.ai/pricing",
+      "evidence_url": "https://lumalabs.ai/learning-hub/payments-subscriptions",
+      "kind": "multi_model",
+      "tasks": [
+        "text_to_image",
+        "image_edit",
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": "Current product/plan variants require reconciliation before pricing."
+    },
+    {
+      "id": "pika",
+      "name": "Pika",
+      "billing_group": "pika",
+      "website": "https://pika.art/",
+      "pricing_url": "https://pika.art/pricing?interval=year",
+      "evidence_url": "https://pika.art/pricing?interval=year",
+      "kind": "multi_model",
+      "tasks": [
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": ""
+    },
+    {
+      "id": "pixverse",
+      "name": "PixVerse",
+      "billing_group": "pixverse",
+      "website": "https://app.pixverse.ai/",
+      "pricing_url": "https://app.pixverse.ai/subscribe",
+      "evidence_url": "https://app.pixverse.ai/guide/pixverse-v7",
+      "kind": "direct",
+      "tasks": [
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": ""
+    },
+    {
+      "id": "vidu",
+      "name": "Vidu",
+      "billing_group": "vidu",
+      "website": "https://www.vidu.com/",
+      "pricing_url": "https://www.vidu.com/pricing",
+      "evidence_url": "https://www.vidu.com/pricing",
+      "kind": "direct",
+      "tasks": [
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": ""
+    },
+    {
+      "id": "hailuo",
+      "name": "Hailuo AI",
+      "billing_group": "hailuo",
+      "website": "https://hailuoai.video/",
+      "pricing_url": "https://hailuoai.video/doc/payment-policy.html",
+      "evidence_url": "https://hailuoai.video/doc/payment-policy.html",
+      "kind": "direct",
+      "tasks": [
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": "Official subscription terms; current checkout price still to verify."
+    },
+    {
+      "id": "dreamina",
+      "name": "Dreamina",
+      "billing_group": "dreamina",
+      "website": "https://dreamina.capcut.com/",
+      "pricing_url": "https://dreamina.capcut.com/pricing/dreamina-seedance-price-day",
+      "evidence_url": "https://dreamina.capcut.com/pricing/dreamina-seedance-price-day",
+      "kind": "direct",
+      "tasks": [
+        "text_to_image",
+        "image_edit",
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "listed",
+      "note": "Time-limited promotional source; regular checkout not yet verified."
+    },
+    {
+      "id": "reve",
+      "name": "Reve",
+      "billing_group": "reve",
+      "website": "https://reve.com/",
+      "pricing_url": null,
+      "evidence_url": "https://blog.reve.com/posts/launching-reve-2.1/",
+      "kind": "direct",
+      "tasks": [
+        "text_to_image",
+        "image_edit"
+      ],
+      "status": "listed",
+      "note": "Official model launch verified; current recurring list price not found."
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "billing_group": "grok",
+      "website": "https://grok.com/",
+      "pricing_url": "https://docs.x.ai/x-subscription/pricing",
+      "evidence_url": "https://docs.x.ai/x-subscription/pricing",
+      "kind": "direct",
+      "tasks": [],
+      "status": "needs_verification",
+      "note": "Subscription pricing documented, image/video allowance and model access require verification."
+    },
+    {
+      "id": "meta-ai",
+      "name": "Meta AI",
+      "billing_group": "meta-ai",
+      "website": "https://www.meta.ai/",
+      "pricing_url": null,
+      "evidence_url": "https://www.meta.ai/ai-image-generator/",
+      "kind": "direct",
+      "tasks": [
+        "text_to_image",
+        "image_edit"
+      ],
+      "status": "listed",
+      "note": "Image feature documented; specific underlying model and regional access unknown."
+    },
+    {
+      "id": "flux-playground",
+      "name": "FLUX Dev Playground",
+      "billing_group": "flux-playground",
+      "website": "https://dashboard.bfl.ai/playground",
+      "pricing_url": "https://help.bfl.ai/articles/7986977817-what-are-the-costs-associated-with-using-your-models",
+      "evidence_url": "https://bfl.ai/playground-transition-faq",
+      "kind": "pay_as_you_go",
+      "tasks": [
+        "text_to_image",
+        "image_edit",
+        "text_to_video",
+        "image_to_video"
+      ],
+      "status": "needs_verification",
+      "note": "Original Playground retired; Dev Playground announced. Verify current model access; pay-per-generation only."
+    },
+    {
+      "id": "sora",
+      "name": "Sora",
+      "billing_group": "sora",
+      "website": "https://sora.chatgpt.com/",
+      "pricing_url": null,
+      "evidence_url": "https://help.openai.com/it-it/articles/20001152-what-to-know-about-the-sora-discontinuation",
+      "kind": "direct",
+      "tasks": [],
+      "status": "retired",
+      "note": "Web/app and API discontinued according to OpenAI Help Center; exclude from recommendations."
+    },
+    {
+      "id": "kling",
+      "name": "Kling AI",
+      "billing_group": "kling",
+      "website": "https://kling.ai/",
+      "pricing_url": null,
+      "evidence_url": "https://kling.ai/docs/point-policy",
+      "kind": "direct",
+      "tasks": [],
+      "status": "needs_verification",
+      "note": "Official credits policy verified; checkout price, region and current models require verification."
+    }
+  ],
+  "offers": [
+    {
+      "app_id": "chatgpt",
+      "offered_label": "Images 2.6 / GPT Image 2.6 Flare",
+      "provider": "openai",
+      "target": "GPT-Image-2.6 Flare (Medium)",
+      "evidence_url": "https://openai.com/index/introducing-images-2-6/",
+      "match": "candidate",
+      "note": "Images 2.6 is available in ChatGPT; Flare/Sunburst are explicitly selectable in API only. App routing/settings unverified."
+    },
+    {
+      "app_id": "chatgpt",
+      "offered_label": "GPT Image 2.6 Sunburst",
+      "provider": "openai",
+      "target": "GPT-Image-2.6 Sunburst (Medium)",
+      "evidence_url": "https://openai.com/index/introducing-images-2-6/",
+      "match": "candidate",
+      "note": "Images 2.6 is available in ChatGPT; Flare/Sunburst are explicitly selectable in API only. App routing/settings unverified."
+    },
+    {
+      "app_id": "gemini",
+      "offered_label": "Nano Banana 3",
+      "provider": "google",
+      "target": "Gemini Nano Banana 3",
+      "evidence_url": "https://one.google.com/about/google-ai-plans/",
+      "match": "documented_name",
+      "note": ""
+    },
+    {
+      "app_id": "gemini",
+      "offered_label": "Omni Flash",
+      "provider": "google",
+      "target": "Gemini Omni Flash",
+      "evidence_url": "https://one.google.com/about/google-ai-plans/",
+      "match": "candidate",
+      "note": "Version/configuration not specified."
+    },
+    {
+      "app_id": "flow",
+      "offered_label": "Omni Flash",
+      "provider": "google",
+      "target": "Gemini Omni Flash",
+      "evidence_url": "https://one.google.com/about/google-ai-plans/",
+      "match": "candidate",
+      "note": "Version/configuration not specified."
+    },
+    {
+      "app_id": "runway",
+      "offered_label": "Gen-4.5",
+      "provider": "runway",
+      "target": "Runway Gen-4.5",
+      "evidence_url": "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5/",
+      "match": "documented_name",
+      "note": ""
+    },
+    {
+      "app_id": "runway",
+      "offered_label": "Aleph",
+      "provider": "runway",
+      "target": "Runway Gen-4 Aleph",
+      "evidence_url": "https://app.runwayml.com/pricing?plan=starter-monthly",
+      "match": "candidate",
+      "note": "Current Aleph version requires verification."
+    },
+    {
+      "app_id": "runway",
+      "offered_label": "Nano Banana Pro",
+      "provider": "google",
+      "target": "Gemini 3 Pro Image (nano-banana-pro, 2K)",
+      "evidence_url": "https://app.runwayml.com/pricing?plan=starter-monthly",
+      "match": "candidate",
+      "note": "Resolution varies."
+    },
+    {
+      "app_id": "runway",
+      "offered_label": "Seedance 2.5",
+      "provider": "bytedance",
+      "target": "Dreamina Seedance 2.5 (720p)",
+      "evidence_url": "https://app.runwayml.com/pricing?plan=starter-monthly",
+      "match": "candidate",
+      "note": ""
+    },
+    {
+      "app_id": "runway",
+      "offered_label": "Veo 3.1",
+      "provider": "google",
+      "target": "Veo 3.1 (Audio)",
+      "evidence_url": "https://app.runwayml.com/pricing?plan=starter-monthly",
+      "match": "candidate",
+      "note": "Resolution/audio configuration must be checked."
+    },
+    {
+      "app_id": "runway",
+      "offered_label": "Kling 3.0",
+      "provider": "kling",
+      "target": "Kling 3.0 Pro",
+      "evidence_url": "https://app.runwayml.com/pricing?plan=starter-monthly",
+      "match": "candidate",
+      "note": ""
+    },
+    {
+      "app_id": "ideogram",
+      "offered_label": "Ideogram 4.5",
+      "provider": "ideogram",
+      "target": "Ideogram 4.5",
+      "evidence_url": "https://ideogram.ai/pricing/subscription/",
+      "match": "documented_name",
+      "note": ""
+    },
+    {
+      "app_id": "ideogram",
+      "offered_label": "Ideogram 4.0 (2K Quality)",
+      "provider": "ideogram",
+      "target": "Ideogram 4.0 (Quality)",
+      "evidence_url": "https://ideogram.ai/pricing/subscription/",
+      "match": "candidate",
+      "note": "Resolution and rendering settings must align."
+    },
+    {
+      "app_id": "ideogram",
+      "offered_label": "Ideogram 3.0 (Quality)",
+      "provider": "ideogram",
+      "target": "Ideogram 3.0 (Quality)",
+      "evidence_url": "https://ideogram.ai/pricing/subscription/",
+      "match": "documented_name",
+      "note": ""
+    },
+    {
+      "app_id": "ideogram",
+      "offered_label": "Seedance 2.5",
+      "provider": "bytedance",
+      "target": "Dreamina Seedance 2.5 (720p)",
+      "evidence_url": "https://docs.ideogram.ai/plans-and-billing/available-plans",
+      "match": "candidate",
+      "note": ""
+    },
+    {
+      "app_id": "krea",
+      "offered_label": "Krea 3",
+      "provider": "krea",
+      "target": "Krea 3 Ultra",
+      "evidence_url": "https://www.krea.ai/models/krea-3",
+      "match": "candidate",
+      "note": "Krea 3 label does not guarantee Ultra mode."
+    },
+    {
+      "app_id": "krea",
+      "offered_label": "Seedance 2.5 (720p)",
+      "provider": "bytedance",
+      "target": "Dreamina Seedance 2.5 (720p)",
+      "evidence_url": "https://www.krea.ai/pricing?period=monthly",
+      "match": "documented_name",
+      "note": "Exact advertised name/settings; benchmark equivalence not assumed."
+    },
+    {
+      "app_id": "leonardo",
+      "offered_label": "Lucid Origin",
+      "provider": "leonardo-ai",
+      "target": "Lucid Origin",
+      "evidence_url": "https://leonardo.ai/lucid-origin",
+      "match": "documented_name",
+      "note": ""
+    },
+    {
+      "app_id": "leonardo",
+      "offered_label": "Seedream 5.0 Pro",
+      "provider": "bytedance",
+      "target": "Seedream 5.0 Pro",
+      "evidence_url": "https://leonardo.ai/news/midjourney-vs-leonardo-ai",
+      "match": "documented_name",
+      "note": ""
+    },
+    {
+      "app_id": "leonardo",
+      "offered_label": "Krea 2 Turbo",
+      "provider": "krea",
+      "target": "Krea 2 Turbo",
+      "evidence_url": "https://leonardo.ai/news/midjourney-vs-leonardo-ai",
+      "match": "documented_name",
+      "note": ""
+    },
+    {
+      "app_id": "leonardo",
+      "offered_label": "Hailuo 2.3",
+      "provider": "minimax",
+      "target": "Hailuo 2.3",
+      "evidence_url": "https://leonardo.ai/news/midjourney-vs-leonardo-ai",
+      "match": "documented_name",
+      "note": ""
+    },
+    {
+      "app_id": "leonardo",
+      "offered_label": "MiniMax H3",
+      "provider": "minimax",
+      "target": "MiniMax H3",
+      "evidence_url": "https://leonardo.ai/news/midjourney-vs-leonardo-ai",
+      "match": "documented_name",
+      "note": ""
+    },
+    {
+      "app_id": "leonardo",
+      "offered_label": "FLUX 3 Video",
+      "provider": "bfl",
+      "target": "FLUX 3 Video",
+      "evidence_url": "https://leonardo.ai/news/midjourney-vs-leonardo-ai",
+      "match": "documented_name",
+      "note": ""
+    },
+    {
+      "app_id": "midjourney",
+      "offered_label": "Midjourney model family",
+      "provider": "midjourney",
+      "target": null,
+      "evidence_url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+      "match": "not_in_catalog",
+      "note": "Independent benchmark still missing."
+    },
+    {
+      "app_id": "openart",
+      "offered_label": "Seedance 2.6",
+      "provider": "bytedance",
+      "target": "Dreamina Seedance 2.6 (720p)",
+      "evidence_url": "https://openart.ai/suite/pricing?interval=month",
+      "match": "candidate",
+      "note": "Resolution not specified in plan."
+    },
+    {
+      "app_id": "openart",
+      "offered_label": "Seedance 2.0",
+      "provider": "bytedance",
+      "target": "Dreamina Seedance 2.0 (720p)",
+      "evidence_url": "https://openart.ai/suite/pricing?interval=month",
+      "match": "candidate",
+      "note": "Promotional access; verify availability and variant before recommendation."
+    },
+    {
+      "app_id": "magnific",
+      "offered_label": "Nano Banana 3 2K",
+      "provider": "google",
+      "target": "Gemini Nano Banana 3",
+      "evidence_url": "https://www.magnific.com/pricing?opt=monthly",
+      "match": "candidate",
+      "note": "2K app setting, Arena configuration not verified."
+    },
+    {
+      "app_id": "magnific",
+      "offered_label": "Nano Banana 2.1",
+      "provider": "google",
+      "target": "Gemini Nano Banana 2.1",
+      "evidence_url": "https://www.magnific.com/pricing?opt=monthly",
+      "match": "documented_name",
+      "note": "Relax availability varies by plan and resolution."
+    },
+    {
+      "app_id": "magnific",
+      "offered_label": "Seedance 2.6 720p",
+      "provider": "bytedance",
+      "target": "Dreamina Seedance 2.6 (720p)",
+      "evidence_url": "https://www.magnific.com/pricing?opt=monthly",
+      "match": "documented_name",
+      "note": ""
+    },
+    {
+      "app_id": "recraft",
+      "offered_label": "Recraft V4",
+      "provider": "recraft",
+      "target": "Recraft V4",
+      "evidence_url": "https://www.recraft.ai/ai-models/recraft",
+      "match": "documented_name",
+      "note": ""
+    },
+    {
+      "app_id": "firefly",
+      "offered_label": "Kling 2.5 Turbo",
+      "provider": "kling",
+      "target": "Kling 2.5 Turbo (1080p)",
+      "evidence_url": "https://www.adobe.com/products/firefly/plans.html",
+      "match": "candidate",
+      "note": "Listed without resolution."
+    },
+    {
+      "app_id": "firefly",
+      "offered_label": "Nano Banana Pro",
+      "provider": "google",
+      "target": "Gemini 3 Pro Image (nano-banana-pro, 2K)",
+      "evidence_url": "https://www.adobe.com/products/firefly/plans.html",
+      "match": "candidate",
+      "note": "Multiple resolutions."
+    },
+    {
+      "app_id": "higgsfield",
+      "offered_label": "Nano Banana 3",
+      "provider": "google",
+      "target": "Gemini Nano Banana 3",
+      "evidence_url": "https://higgsfield.ai/pricing",
+      "match": "documented_name",
+      "note": ""
+    },
+    {
+      "app_id": "higgsfield",
+      "offered_label": "Seedance 2.5",
+      "provider": "bytedance",
+      "target": "Dreamina Seedance 2.5 (720p)",
+      "evidence_url": "https://higgsfield.ai/pricing",
+      "match": "candidate",
+      "note": ""
+    },
+    {
+      "app_id": "luma",
+      "offered_label": "Photon",
+      "provider": "luma-ai",
+      "target": "Luma Photon",
+      "evidence_url": "https://lumalabs.ai/learning-hub/payments-subscriptions",
+      "match": "documented_name",
+      "note": ""
+    },
+    {
+      "app_id": "luma",
+      "offered_label": "Ray3.14",
+      "provider": "luma-ai",
+      "target": null,
+      "evidence_url": "https://lumalabs.ai/learning-hub/payments-subscriptions",
+      "match": "not_in_catalog",
+      "note": "Do not identify Ray3.14 as Ray3."
+    },
+    {
+      "app_id": "pika",
+      "offered_label": "Seedance 2.5",
+      "provider": "bytedance",
+      "target": "Dreamina Seedance 2.5 (720p)",
+      "evidence_url": "https://pika.art/model/seedance-2-5?lang=en",
+      "match": "candidate",
+      "note": ""
+    },
+    {
+      "app_id": "pixverse",
+      "offered_label": "PixVerse V7",
+      "provider": "pixverse",
+      "target": null,
+      "evidence_url": "https://app.pixverse.ai/guide/pixverse-v7",
+      "match": "not_in_catalog",
+      "note": "Arena V5.6 is not interchangeable with V7."
+    },
+    {
+      "app_id": "vidu",
+      "offered_label": "Vidu Q3 Pro",
+      "provider": "shengshu",
+      "target": "Vidu Q3 Pro",
+      "evidence_url": "https://platform.vidu.com/docs/text-to-video",
+      "match": "candidate",
+      "note": "Documentation verifies API model, not app access or user plan."
+    },
+    {
+      "app_id": "hailuo",
+      "offered_label": "Hailuo02",
+      "provider": "minimax",
+      "target": "Hailuo 02 Standard",
+      "evidence_url": "https://hailuoai.video/doc/payment-policy.html",
+      "match": "candidate",
+      "note": "Specific generation mode unclear."
+    },
+    {
+      "app_id": "dreamina",
+      "offered_label": "Seedance 2.5",
+      "provider": "bytedance",
+      "target": "Dreamina Seedance 2.5 (720p)",
+      "evidence_url": "https://dreamina.capcut.com/pricing/dreamina-seedance-price-day",
+      "match": "candidate",
+      "note": ""
+    },
+    {
+      "app_id": "dreamina",
+      "offered_label": "Seedance 2.0",
+      "provider": "bytedance",
+      "target": "Dreamina Seedance 2.0 (720p)",
+      "evidence_url": "https://dreamina.capcut.com/pricing/dreamina-seedance-price-day",
+      "match": "candidate",
+      "note": ""
+    },
+    {
+      "app_id": "reve",
+      "offered_label": "Reve 2.1",
+      "provider": "reve",
+      "target": "Reve 2.1",
+      "evidence_url": "https://blog.reve.com/posts/launching-reve-2.1/",
+      "match": "documented_name",
+      "note": ""
+    },
+    {
+      "app_id": "flux-playground",
+      "offered_label": "FLUX.2 [pro]",
+      "provider": "bfl",
+      "target": "FLUX.2 [pro]",
+      "evidence_url": "https://help.bfl.ai/articles/7986977817-what-are-the-costs-associated-with-using-your-models",
+      "match": "candidate",
+      "note": "API price documentation names this variant; Dev Playground access remains to be verified."
+    },
+    {
+      "app_id": "flux-playground",
+      "offered_label": "FLUX.2 [max]",
+      "provider": "bfl",
+      "target": "FLUX.2 [max]",
+      "evidence_url": "https://help.bfl.ai/articles/7986977817-what-are-the-costs-associated-with-using-your-models",
+      "match": "candidate",
+      "note": "API price documentation names this variant; Dev Playground access remains to be verified."
+    },
+    {
+      "app_id": "flux-playground",
+      "offered_label": "FLUX.2 [flex]",
+      "provider": "bfl",
+      "target": "FLUX.2 [flex]",
+      "evidence_url": "https://help.bfl.ai/articles/7986977817-what-are-the-costs-associated-with-using-your-models",
+      "match": "candidate",
+      "note": "API price documentation names this variant; Dev Playground access remains to be verified."
+    },
+    {
+      "app_id": "flux-playground",
+      "offered_label": "FLUX.1 Kontext [pro]",
+      "provider": "bfl",
+      "target": "FLUX.1 Kontext [pro]",
+      "evidence_url": "https://help.bfl.ai/articles/7986977817-what-are-the-costs-associated-with-using-your-models",
+      "match": "candidate",
+      "note": "API price documentation names this variant; Dev Playground access remains to be verified."
+    },
+    {
+      "app_id": "flux-playground",
+      "offered_label": "FLUX 3 Video",
+      "provider": "bfl",
+      "target": "FLUX 3 Video",
+      "evidence_url": "https://help.bfl.ai/articles/7986977817-what-are-the-costs-associated-with-using-your-models",
+      "match": "candidate",
+      "note": "API price documentation names this variant; Dev Playground access remains to be verified."
+    }
+  ],
+  "plans": [
+    {
+      "billing_group": "chatgpt",
+      "plan_name": "Free",
+      "price_minor": 0,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": null,
+      "allowance_unit": "unspecified",
+      "allowance_period": "unspecified",
+      "evidence_url": "https://chatgpt.com/it-IT/pricing/",
+      "tax": "unknown",
+      "note": "Image allowance not quantified on public plan page."
+    },
+    {
+      "billing_group": "chatgpt",
+      "plan_name": "Go",
+      "price_minor": 800,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": null,
+      "allowance_unit": "unspecified",
+      "allowance_period": "unspecified",
+      "evidence_url": "https://chatgpt.com/it-IT/pricing/",
+      "tax": "unknown",
+      "note": "Image allowance not quantified on public plan page."
+    },
+    {
+      "billing_group": "chatgpt",
+      "plan_name": "Plus",
+      "price_minor": 2000,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": null,
+      "allowance_unit": "unspecified",
+      "allowance_period": "unspecified",
+      "evidence_url": "https://chatgpt.com/it-IT/pricing/",
+      "tax": "unknown",
+      "note": "Image allowance not quantified on public plan page."
+    },
+    {
+      "billing_group": "chatgpt",
+      "plan_name": "Pro",
+      "price_minor": 10000,
+      "currency": "USD",
+      "price_kind": "from",
+      "allowance_quantity": null,
+      "allowance_unit": "unspecified",
+      "allowance_period": "unspecified",
+      "evidence_url": "https://chatgpt.com/it-IT/pricing/",
+      "tax": "unknown",
+      "note": "Starting price only; multiple Pro tiers."
+    },
+    {
+      "billing_group": "runway",
+      "plan_name": "Free",
+      "price_minor": 0,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 125,
+      "allowance_unit": "credits",
+      "allowance_period": "one_time",
+      "evidence_url": "https://help.runwayml.com/hc/en-us/articles/15124877443219-How-do-credits-work",
+      "tax": "unknown",
+      "note": "One-time credits, no monthly renewal."
+    },
+    {
+      "billing_group": "runway",
+      "plan_name": "Standard",
+      "price_minor": 1500,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 625,
+      "allowance_unit": "credits",
+      "allowance_period": "month",
+      "evidence_url": "https://app.runwayml.com/pricing?plan=starter-monthly",
+      "tax": "unknown",
+      "note": ""
+    },
+    {
+      "billing_group": "runway",
+      "plan_name": "Pro",
+      "price_minor": 3500,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 2250,
+      "allowance_unit": "credits",
+      "allowance_period": "month",
+      "evidence_url": "https://app.runwayml.com/pricing?plan=starter-monthly",
+      "tax": "unknown",
+      "note": ""
+    },
+    {
+      "billing_group": "runway",
+      "plan_name": "Max",
+      "price_minor": 9500,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 9500,
+      "allowance_unit": "credits",
+      "allowance_period": "month",
+      "evidence_url": "https://app.runwayml.com/pricing?plan=starter-monthly",
+      "tax": "unknown",
+      "note": ""
+    },
+    {
+      "billing_group": "ideogram",
+      "plan_name": "Plus",
+      "price_minor": 2000,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 2400,
+      "allowance_unit": "priority_credits",
+      "allowance_period": "month",
+      "evidence_url": "https://ideogram.ai/pricing/subscription/",
+      "tax": "excluded",
+      "note": "New account free access conditional; no universal free plan inferred."
+    },
+    {
+      "billing_group": "ideogram",
+      "plan_name": "Pro",
+      "price_minor": 6000,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 7500,
+      "allowance_unit": "priority_credits",
+      "allowance_period": "month",
+      "evidence_url": "https://ideogram.ai/pricing/subscription/",
+      "tax": "excluded",
+      "note": "New account free access conditional; no universal free plan inferred."
+    },
+    {
+      "billing_group": "ideogram",
+      "plan_name": "Max",
+      "price_minor": 12500,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 16000,
+      "allowance_unit": "priority_credits",
+      "allowance_period": "month",
+      "evidence_url": "https://ideogram.ai/pricing/subscription/",
+      "tax": "excluded",
+      "note": "New account free access conditional; no universal free plan inferred."
+    },
+    {
+      "billing_group": "krea",
+      "plan_name": "Free",
+      "price_minor": 0,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 100,
+      "allowance_unit": "compute_units",
+      "allowance_period": "day",
+      "evidence_url": "https://www.krea.ai/pricing?period=monthly",
+      "tax": "unknown",
+      "note": ""
+    },
+    {
+      "billing_group": "krea",
+      "plan_name": "Basic",
+      "price_minor": 900,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 5000,
+      "allowance_unit": "compute_units",
+      "allowance_period": "month",
+      "evidence_url": "https://www.krea.ai/pricing?period=monthly",
+      "tax": "unknown",
+      "note": ""
+    },
+    {
+      "billing_group": "krea",
+      "plan_name": "Pro",
+      "price_minor": 3500,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 20000,
+      "allowance_unit": "compute_units",
+      "allowance_period": "month",
+      "evidence_url": "https://www.krea.ai/pricing?period=monthly",
+      "tax": "unknown",
+      "note": ""
+    },
+    {
+      "billing_group": "krea",
+      "plan_name": "Max 40k",
+      "price_minor": 7000,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 40000,
+      "allowance_unit": "compute_units",
+      "allowance_period": "month",
+      "evidence_url": "https://www.krea.ai/pricing?period=monthly",
+      "tax": "unknown",
+      "note": ""
+    },
+    {
+      "billing_group": "krea",
+      "plan_name": "Max 60k",
+      "price_minor": 10500,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 60000,
+      "allowance_unit": "compute_units",
+      "allowance_period": "month",
+      "evidence_url": "https://www.krea.ai/pricing?period=monthly",
+      "tax": "unknown",
+      "note": ""
+    },
+    {
+      "billing_group": "krea",
+      "plan_name": "Max 80k",
+      "price_minor": 13500,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 80000,
+      "allowance_unit": "compute_units",
+      "allowance_period": "month",
+      "evidence_url": "https://www.krea.ai/pricing?period=monthly",
+      "tax": "unknown",
+      "note": ""
+    },
+    {
+      "billing_group": "krea",
+      "plan_name": "Max 100k",
+      "price_minor": 16500,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 100000,
+      "allowance_unit": "compute_units",
+      "allowance_period": "month",
+      "evidence_url": "https://www.krea.ai/pricing?period=monthly",
+      "tax": "unknown",
+      "note": ""
+    },
+    {
+      "billing_group": "leonardo",
+      "plan_name": "Free",
+      "price_minor": 0,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 150,
+      "allowance_unit": "fast_tokens",
+      "allowance_period": "day",
+      "evidence_url": "https://leonardo.ai/pricing?plan=team",
+      "tax": "excluded",
+      "note": "Auto model selection only."
+    },
+    {
+      "billing_group": "leonardo",
+      "plan_name": "Essential",
+      "price_minor": 1200,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 8500,
+      "allowance_unit": "fast_tokens",
+      "allowance_period": "month",
+      "evidence_url": "https://leonardo.ai/pricing?plan=team",
+      "tax": "excluded",
+      "note": "Monthly billing confirmed in Leonardo's official comparison article."
+    },
+    {
+      "billing_group": "leonardo",
+      "plan_name": "Premium",
+      "price_minor": 3000,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 25000,
+      "allowance_unit": "fast_tokens",
+      "allowance_period": "month",
+      "evidence_url": "https://leonardo.ai/pricing?plan=team",
+      "tax": "excluded",
+      "note": "Monthly billing confirmed in Leonardo's official comparison article."
+    },
+    {
+      "billing_group": "leonardo",
+      "plan_name": "Ultimate",
+      "price_minor": 6000,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 60000,
+      "allowance_unit": "fast_tokens",
+      "allowance_period": "month",
+      "evidence_url": "https://leonardo.ai/pricing?plan=team",
+      "tax": "excluded",
+      "note": "Monthly billing confirmed in Leonardo's official comparison article."
+    },
+    {
+      "billing_group": "midjourney",
+      "plan_name": "Basic",
+      "price_minor": 1000,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 200,
+      "allowance_unit": "gpu_minutes",
+      "allowance_period": "month",
+      "evidence_url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+      "tax": "unknown",
+      "note": "Fast GPU time, not credits."
+    },
+    {
+      "billing_group": "midjourney",
+      "plan_name": "Standard",
+      "price_minor": 3000,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 900,
+      "allowance_unit": "gpu_minutes",
+      "allowance_period": "month",
+      "evidence_url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+      "tax": "unknown",
+      "note": "Fast GPU time, not credits."
+    },
+    {
+      "billing_group": "midjourney",
+      "plan_name": "Pro",
+      "price_minor": 6000,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 1800,
+      "allowance_unit": "gpu_minutes",
+      "allowance_period": "month",
+      "evidence_url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+      "tax": "unknown",
+      "note": "Fast GPU time, not credits."
+    },
+    {
+      "billing_group": "midjourney",
+      "plan_name": "Mega",
+      "price_minor": 12000,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 3600,
+      "allowance_unit": "gpu_minutes",
+      "allowance_period": "month",
+      "evidence_url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+      "tax": "unknown",
+      "note": "Fast GPU time, not credits."
+    },
+    {
+      "billing_group": "openart",
+      "plan_name": "Starter",
+      "price_minor": 1400,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 4000,
+      "allowance_unit": "credits",
+      "allowance_period": "month",
+      "evidence_url": "https://openart.ai/suite/pricing?interval=month",
+      "tax": "unknown",
+      "note": "Published monthly price; temporary gifts excluded."
+    },
+    {
+      "billing_group": "openart",
+      "plan_name": "Plus",
+      "price_minor": 3400,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 12000,
+      "allowance_unit": "credits",
+      "allowance_period": "month",
+      "evidence_url": "https://openart.ai/suite/pricing?interval=month",
+      "tax": "unknown",
+      "note": "Published monthly price; temporary gifts excluded."
+    },
+    {
+      "billing_group": "openart",
+      "plan_name": "Pro",
+      "price_minor": 5600,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 24000,
+      "allowance_unit": "credits",
+      "allowance_period": "month",
+      "evidence_url": "https://openart.ai/suite/pricing?interval=month",
+      "tax": "unknown",
+      "note": "Published monthly price; temporary gifts excluded."
+    },
+    {
+      "billing_group": "openart",
+      "plan_name": "Wonder",
+      "price_minor": 24000,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 106000,
+      "allowance_unit": "credits",
+      "allowance_period": "month",
+      "evidence_url": "https://openart.ai/suite/pricing?interval=month",
+      "tax": "unknown",
+      "note": "Published monthly price; temporary gifts excluded."
+    },
+    {
+      "billing_group": "magnific",
+      "plan_name": "Premium",
+      "price_minor": 2000,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 20000,
+      "allowance_unit": "credits",
+      "allowance_period": "month",
+      "evidence_url": "https://www.magnific.com/pricing?opt=monthly",
+      "tax": "unknown",
+      "note": ""
+    },
+    {
+      "billing_group": "magnific",
+      "plan_name": "Plus",
+      "price_minor": 4500,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 45000,
+      "allowance_unit": "credits",
+      "allowance_period": "month",
+      "evidence_url": "https://www.magnific.com/pricing?opt=monthly",
+      "tax": "unknown",
+      "note": ""
+    },
+    {
+      "billing_group": "magnific",
+      "plan_name": "Pro 112.5K",
+      "price_minor": 11000,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": 112500,
+      "allowance_unit": "credits",
+      "allowance_period": "month",
+      "evidence_url": "https://www.magnific.com/pricing?opt=monthly",
+      "tax": "unknown",
+      "note": ""
+    },
+    {
+      "billing_group": "recraft",
+      "plan_name": "Free",
+      "price_minor": 0,
+      "currency": "USD",
+      "price_kind": "exact",
+      "allowance_quantity": null,
+      "allowance_unit": "credits",
+      "allowance_period": "unspecified",
+      "evidence_url": "https://www.recraft.ai/pricing?tab=plans",
+      "tax": "unknown",
+      "note": "Limited free credits; paid prices on retrieved page are annual equivalents."
+    }
+  ],
+  "api_pricing_sources": [
+    {
+      "name": "OpenAI API",
+      "pricing_url": "https://developers.openai.com/api/docs/pricing?site_locale=en",
+      "note": "Image-token rates; per-call estimates depend on settings."
+    },
+    {
+      "name": "fal",
+      "pricing_url": "https://fal.ai/docs/documentation/model-apis/pricing",
+      "note": "Official machine-readable pricing API documented; cost only, not a control/quality benchmark."
+    },
+    {
+      "name": "Replicate",
+      "pricing_url": "https://replicate.com/docs/topics/models/official-models/",
+      "note": "Official model pages list per-output pricing; per-model verification needed."
+    },
+    {
+      "name": "Black Forest Labs",
+      "pricing_url": "https://help.bfl.ai/articles/7986977817-what-are-the-costs-associated-with-using-your-models",
+      "note": "Per-image, MP or second; resolution/quality affect price."
+    },
+    {
+      "name": "Vidu",
+      "pricing_url": "https://platform.vidu.com/pricing",
+      "note": "Separate API billing."
+    }
+  ]
+}

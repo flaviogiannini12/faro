@@ -164,3 +164,49 @@ Artificial Analysis rimane separato e non abilitato; Design Arena è registrato
 come fonte prevista, senza chiave né osservazioni reali. Nessun incrocio di
 rating, costo o utilizzo è ancora eseguito. I punteggi per task, aggiornamento,
 categorie e fonti rimangono distinti. PostgreSQL non è stato testato dal vivo.
+
+## Catalogo commerciale (applicazioni, offerte, piani)
+
+`applications.py` importa un manifest documentato di fatti pubblici
+(`seeds/applications_2026-12-29.json`). Collega il catalogo delle applicazioni
+agli ID FARO delle varianti e distingue il fornitore commerciale dal produttore
+del modello. Google Gemini e Flow condividono un unico gruppo di fatturazione.
+
+- `commercial_apps`, `commercial_app_tasks`: servizi e capacità osservate,
+  stato (listato, da verificare, ritirato) e fonte.
+- `commercial_app_offers`: offerte documentate, riferimenti ai modelli o
+  candidati non verificati. `documented_name` significa corrispondenza del
+  nome della variante, **non** equivalenza dell'impostazione di benchmark,
+  disponibilità nel piano o conferma di accesso in Italia.
+- `commercial_billing_groups`: abbonamenti condivisi, senza duplicare i costi.
+- `commercial_price_runs`, `commercial_price_groups`, `commercial_monthly_plans`:
+  storico del prezzo di fatturazione mensile osservato, valuta, limite,
+  quantità/unità/periodo, regime fiscale quando noto, fonte, data e tipo
+  di prezzo (esatto o a partire da). La vista `commercial_current_plans`
+  restituisce l'ultima rilevazione parziale del gruppo; non mescola le
+  righe di snapshot diversi. Non rappresenta prezzi garantiti a checkout.
+- `commercial_api_pricing_sources`: registro delle fonti di costo API;
+  nessun prezzo per chiamata ancora importato. I costi API restano separati
+  dagli abbonamenti.
+
+```bash
+python applications.py
+python -m unittest discover -s tests -v
+```
+
+Dati iniziali: ricognizione di listini/documenti ufficiali del 29 dicembre
+2026, prezzi USD pubblicati, IVA/checkout Italia non verificati. Niente
+promozioni temporanee o equivalenti annuali spacciati per prezzi mensili.
+I crediti una tantum, i crediti giornalieri e le ore GPU non sono crediti
+mensili e non possono essere comparati numericamente senza conversioni
+documentate e specifiche del servizio. Quantità ignote rimangono NULL.
+
+I listini iniziali sono un seed verificato, **non un acquisitore automatico di
+pagine web**. L'operatore FARO può sviluppare adattatori autorizzati che
+producono il medesimo formato, validati con `ingest`; non è necessario che
+l'utente inserisca manualmente i valori. Prima di attivare raccolta periodica
+si devono verificare termini/diritti e canale machine-readable consentito per
+ogni fonte. Non sono state effettuate richieste automatizzate ai listini
+tramite il collector, né acquisti o chiamate generative. Le esportazioni sono
+locali in `data/applications/`; nessuna classifica commerciale è ancora
+calcolata. Compatibilità PostgreSQL predisposta, non collaudata su server.
