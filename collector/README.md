@@ -305,3 +305,121 @@ python refresh.py --watch
   implementata; lo scheduler è collaudato con SQLite locale.
 
 Test: `python -m unittest discover -s tests -v`.
+
+## Motore di raccomandazione v0.1 (30 dicembre 2026)
+
+Il backend legge direttamente i valori del brief già esistente
+(`level`, `format`, `task`, budget, volume/controllo/risoluzione/durata e
+priorità). Non è ancora collegato alla CTA del frontend.
+
+### Matching e limiti di identità
+
+`matching.py` costruisce `comparison_model_links` dai cataloghi correnti.
+L'evidenza è l'etichetta originale, il produttore, la categoria, l'URL della
+rilevazione e una variante Arena osservata nel medesimo tipo di contenuto:
+le traduzioni di etichette sono esplicite e circoscritte al produttore.
+Non si usa fuzzy matching, similarità di stringhe, rimozione generalizzata
+di suffissi, risoluzioni, specifiche audio o qualità, o versioni datate.
+Il risultato ha lo scope `named_variant_only`; **non** promuove le identità
+a `confirmed` nel catalogo originale e non afferma equivalenza di checkpoint,
+configurazione o licenza del modello. Ad esempio GPT Image 2.6 Flare non
+viene equiparato automaticamente a GPT-Image-2.6 Flare (Medium).
+
+A fronte dei dati correnti: 53 associazioni nominali (29 esatte, 24 alias
+espliciti) verso 39 modelli distinti, 96 identità di fonte irrisolte. Le
+identità di fonte non sono tutte modelli unici: più fornitori e varianti
+tariffarie possono riferirsi allo stesso modello. Lo scheduler esegue il
+matching dopo le acquisizioni. Il motore lo ricostruisce anche per ogni
+nuova richiesta. `matching.py` esporta link e irrisolti in
+`data/recommendation/`. Non generare punteggi per collegamenti ambigui.
+
+### Normalizzazione dei dati
+
+| Metrica | Metodo | Limiti |
+|---|---|---|
+| Qualità | Percentile empirico del rating Arena overall da 0 a 100 per singolo task e snapshot; ex aequo con rango medio | Voti, rating originale, intervallo d'incertezza, rango e versione della fonte rimangono disponibili. Non è percentuale di qualità assoluta. Una sola fonte attiva |
+| Costo | Filtraggio del costo mensile o del costo di una richiesta API nello scenario comune. Punteggio = 100 × (1 − costo / budget) se nel budget; a budget zero, costo zero = 100; senza limite, percentile inverso del costo nel gruppo confrontabile | Componenti non determinabili e prezzi “a partire da” non sono quote certe; niente confronto fra crediti di servizi diversi |
+| Utilizzo | 100 × (N − rango + 1) / N dentro la top N pubblicata per formato e settimana | Richieste OpenRouter, non utenti, qualità o quota mondiale. Assenza dalla parte visibile = dato mancante |
+| Controllo | Requisito esplicito, non punteggio inventato | Benchmark indipendente non disponibile; richieste di controllo specifico producono opzioni non classificate finché non verificate |
+
+Le valute vengono convertite con il tasso di riferimento ECB EUR/USD
+([serie EXR.D.USD.EUR.SP00.A](https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A)),
+conservando valuta, fonte e data originali. Dal 29 dicembre 2026,
+EUR 1 = USD 1,0662. `refresh.py` aggiorna il cambio con GET CSV
+documentata, e conserva nel DB `fx_reference_rates`.
+L'importo in EUR è indicativo, **non** il prezzo finale locale/IVA. Se il
+riferimento supera 5 giorni non si convertono costi USD non nulli.
+Soglie iniziali dichiarate (da approvare): 30 giorni per qualità/listini,
+14 per utilizzo, 5 per cambio. La data `--as-of` è il riferimento di
+freschezza, non ricostruisce retroattivamente vecchi snapshot.
+
+### Logica della classifica provvisoria
+
+| Priorità brief | Qualità | Costo | Utilizzo |
+|---|---:|---:|---:|
+| Qualità | 65% | 25% | 10% |
+| Risparmio | 25% | 65% | 10% |
+| Equilibrio | 45% | 45% | 10% |
+| Controllo | 45% | 45% | 10% |
+
+**Pesi ipotetici da validare con Luca**. Per controllo i pesi sono
+solo di contesto: non viene fornita una classifica definitiva per
+richieste di controllo non verificate. Nessun criterio “facilità” o
+“sicurezza” è stato introdotto.
+
+Le condizioni (formato, task, budget, scenario tecnico) precedono la
+classificazione. Per ogni candidato con dati sufficienti, i valori mancanti
+sono mantenuti NULL e producono un **intervallo di punteggio**:
+limite inferiore = somma dei contributi misurati; limite superiore =
+limite inferiore + 100 × peso non misurato. Il valore puntuale si
+restituisce solo se tutti i criteri sono osservati. L'ordine provvisorio
+usa il limite inferiore (criterio prudenziale documentato), poi la
+copertura e un ID stabile; intervalli sovrapposti sono segnalati come
+incerti, non rappresentano una certezza statistica. I candidati senza
+qualità o costo confrontabile rimangono opzioni non classificate.
+I punteggi Arena per task differenti non si aggregano in un'unica
+classifica; `any_image`/`any_video` generano gruppi separati.
+`image_to_image` usa il proxy dichiarato `image_edit`;
+`video_to_video` usa `video_edit`.
+
+- **Basic**: app, nome piano, costo mensile indicativo e link, eventuale
+  gratuità una tantum. Non espone punteggi tecnici.
+- **Medium**: app, piano e allowance originale, qualità del miglior
+  modello nominalmente documentato per il task come evidenza di
+  *applicazione*, non come qualità/accesso garantito del piano.
+  Se l'utente indica un volume si preferisce il piano più economico
+  con allowance mensile documentata fra quelli entro il budget, se
+  esiste; non si deducono generazioni da crediti, token o GPU minuti.
+  I dati di accesso del modello per piano non sono disponibili:
+  tutte le proposte commerciali sono condizionali.
+- **Advanced**: modello, offerente API, scenario, componenti prezzo,
+  costo originale/convertito, fonti, benchmark, copertura e intervallo.
+  Un'immagine a 1K (o 2K se richiesto), una clip 720p da 5/8/15 secondi
+  per breve/media/lunga, con le durate supportate verificate. Nessun
+  preventivo artificiale da token, megapixel, reference o SKUs non
+  risolte. Non confrontare output di dimensioni indeterminate o
+  impostazioni audio diverse; possono comparire come opzioni.
+  Per lo stesso modello/scenario, seleziona l'offerta più economica
+  fra quelle confrontabili, mantenendo le altre quotazioni e fonti;
+  nessuna media fra provider. I costi sono stime di listino, non
+  addebiti, e non garantiscono la disponibilità della chiamata.
+
+### Esecuzione e test
+
+```bash
+python matching.py
+python refresh.py --once --only ecb_fx --only matching
+python recommendation.py --brief examples/brief_basic.json --as-of 2026-12-30
+python recommendation.py --brief examples/brief_medium.json --as-of 2026-12-30
+python recommendation.py --brief examples/brief_advanced.json --as-of 2026-12-30
+python recommendation.py --brief examples/brief_advanced_video.json --as-of 2026-12-30
+python -m unittest discover -s tests -v
+```
+
+Per esecuzioni correnti omettere `--as-of`. Lo scheduler locale è
+predisposto ma non è un servizio cloud permanente. Il database SQLite e
+gli export sono locali, non pubblicati su GitHub. Nessun dato o prezzo
+simulato viene inserito nel DB reale; i test usano fixture separate.
+Restano da attivare seconda fonte di qualità e utilizzo, dati di controllo,
+verifica di accesso ai piani e import automatico listini mensili. Solo dopo
+calibrazione e verifica collegare l'algoritmo al frontend.

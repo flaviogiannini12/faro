@@ -102,8 +102,8 @@ class MediaCollectorTests(unittest.TestCase):
 
     def test_refresh_and_lock(self):
         result=refresh.run_once(self.db,arena=lambda db:"fake",
-                                pricing=lambda:advanced.collect_openrouter(self.fake_fetch))
-        self.assertEqual(sum(r["status"]=="ok" for r in result),2)
+                                pricing=lambda:advanced.collect_openrouter(self.fake_fetch), fx=lambda db:{"rate":"1.0"})
+        self.assertEqual(sum(r["status"]=="ok" for r in result),4)
         self.assertEqual(sum(r["status"]=="blocked" for r in result),len(refresh.BLOCKED))
         active=self.db.execute("SELECT snapshot_id FROM api_price_active WHERE source='openrouter_price'").fetchone()[0]
         def fail():

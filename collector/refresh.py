@@ -15,6 +15,8 @@ import advanced
 import applications
 import collector
 import usage
+import matching
+import normalization
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS refresh_jobs (
@@ -57,7 +59,7 @@ def initialize(db):
 def status(db):
     initialize(db)
     rows=[]
-    for job in ("arena","openrouter_price",*BLOCKED):
+    for job in ("arena","openrouter_price","ecb_fx","matching",*BLOCKED):
         last=db.execute("""SELECT status,finished_at,detail FROM refresh_jobs
                          WHERE job=? ORDER BY started_at DESC LIMIT 1""",(job,)).fetchone()
         last_ok=db.execute("""SELECT finished_at FROM refresh_jobs
@@ -72,12 +74,15 @@ def status(db):
     return rows
 
 
-def run_once(db, selected=None, arena=collector.run, pricing=advanced.collect_openrouter):
+def run_once(db, selected=None, arena=collector.run, pricing=advanced.collect_openrouter,
+             fx=normalization.refresh_fx):
     initialize(db)
     run_id=str(uuid.uuid4())
     jobs={
         "arena":lambda: {"arena_ingestion_id":arena(db)},
         "openrouter_price":lambda: advanced.ingest(db,"openrouter_price",pricing()),
+        "ecb_fx":lambda: fx(db),
+        "matching":lambda: matching.rebuild(db)[0],
     }
     selected=set(selected or jobs)
     if selected-set(jobs):
@@ -118,10 +123,10 @@ def main():
     mode.add_argument("--watch",action="store_true")
     mode.add_argument("--status",action="store_true")
     mode.add_argument("--dry-run",action="store_true")
-    parser.add_argument("--only",action="append",choices=["arena","openrouter_price"])
+    parser.add_argument("--only",action="append",choices=["arena","openrouter_price","ecb_fx","matching"])
     args=parser.parse_args()
     if args.dry_run:
-        print(json.dumps({"automatic":args.only or ["arena","openrouter_price"],
+        print(json.dumps({"automatic":args.only or ["arena","openrouter_price","ecb_fx","matching"],
                           "blocked":BLOCKED,"interval_hours":24},indent=2))
         return 0
     if args.status:
