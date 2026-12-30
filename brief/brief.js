@@ -191,7 +191,10 @@ function question(q,index,total){
 function summary(){
   const card=h('section','brief-summary'), icon=window.faroAppleEmoji(h('span','summary-icon'),'✅'), heading=h('h2','summary-heading','Il tuo brief è pronto!'), p=h('p','','Puoi rivedere le tue risposte prima di scoprire le AI più adatte.'), btn=h('button','action');
   heading.tabIndex=-1;icon.setAttribute('aria-hidden','true');btn.type='button';btn.append(h('span','action-label','Scopri le AI migliori'));
-  btn.addEventListener('click',()=>{location.href='../?brief=development';});
+  btn.addEventListener('click',()=>{
+    try{sessionStorage.setItem('faro.brief.v1',JSON.stringify(state));location.href='../risultati/';}
+    catch{p.textContent='Non riesco a salvare il brief. Consenti la memorizzazione nella sessione e riprova.';}
+  });
   if(!reduce&&matchMedia('(hover: hover) and (pointer: fine)').matches)btn.addEventListener('pointermove',e=>{const r=btn.getBoundingClientRect();btn.style.setProperty('--action-x',(e.clientX-r.left)+'px');btn.style.setProperty('--action-y',(e.clientY-r.top)+'px');});
   card.append(icon,heading,p,btn);return card;
 }
@@ -209,5 +212,8 @@ function render(move=false){
   }
   if(!target){const card=summary();form.append(card);focus=card.querySelector('h2');}
   if(move&&focus)scrollFocus(focus);
+}
+if(new URLSearchParams(location.search).get('edit')==='1'){
+  try{const saved=JSON.parse(sessionStorage.getItem('faro.brief.v1')||'null');if(saved&&typeof saved==='object'&&!Array.isArray(saved)){Object.assign(state,saved);clean();}}catch{}
 }
 render();

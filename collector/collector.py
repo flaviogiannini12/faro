@@ -19,8 +19,6 @@ import time
 from urllib.request import Request, urlopen
 import uuid
 
-import pyarrow.parquet as pq
-
 import catalog
 
 DATASET = "lmarena-ai/leaderboard-dataset"
@@ -130,6 +128,7 @@ class Snapshot:
 def parse_snapshot(task: str, revision: str, url: str, raw: bytes) -> Snapshot:
     if task not in TASKS:
         raise ValueError(f"Unknown task: {task}")
+    import pyarrow.parquet as pq
     table = pq.read_table(io.BytesIO(raw))
     if not set(FIELDS).issubset(table.column_names):
         raise ValueError(f"{task}: source schema changed")
