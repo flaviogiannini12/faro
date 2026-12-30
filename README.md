@@ -1,9 +1,9 @@
 # FARO
-Landing del progetto di tesi FARO, orientamento agli strumenti di AI generativa per immagini e video. Frontend statico in HTML, CSS e JavaScript, responsive. La landing include un'anteprima illustrativa, non un brief operativo o un'integrazione con dati esterni.
+Landing del progetto di tesi FARO, orientamento agli strumenti di AI generativa per immagini e video. Frontend in HTML, CSS e JavaScript, con un motore di raccomandazione Python server-side. Il percorso dal brief ai risultati è operativo nella preview desktop.
 
 GitHub Pages: https://flaviogiannini12.github.io/faro/
 
-Il percorso /brief/ è un questionario progressivo con risposte predefinite e percorsi Basic, Medium e Advanced, differenziato per immagini e video. Il prototipo non elabora raccomandazioni né invia dati; il pulsante finale torna alla landing con un avviso.
+Il percorso /brief/ è un questionario progressivo con risposte predefinite e percorsi Basic, Medium e Advanced, differenziato per immagini e video. Il pulsante finale apre /risultati/ e invia le risposte al motore di raccomandazione, che usa uno snapshot del database effettivo. I risultati si differenziano per livello; la pagina mostra fonti, dati mancanti e prezzi indicativi. Preview completa: https://faro-thesis.vercel.app/ . Il database non è ancora sincronizzato automaticamente con il collector.
 
 Le emoji Apple del prototipo accademico non commerciale sono richiamate dal CDN di emoji-datasource-apple (v16.0.0), con fallback alle emoji native. Artwork © Apple Inc.; non licenziato per uso commerciale. Fonte: https://github.com/iamcal/emoji-data#image-sources
 
